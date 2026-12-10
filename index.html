@@ -1,266 +1,137 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Problems — Inference grants for the public good</title>
-<meta name="description" content="Inference grants for the public good. We fund capable, AI-native people working on important, measurable open problems whose progress is limited by the cost of compute.">
+<meta name="description" content="We fund AI inference for important open problems that benefit the public, starting with securing the software the world runs on, and publish every grant, dollar and milestone.">
 <meta name="theme-color" content="#000000">
-<link rel="canonical" href="https://openproblems.dev/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://openproblems.dev/">
+<meta property="og:site_name" content="Open Problems">
 <meta property="og:title" content="Open Problems — Inference grants for the public good">
-<meta property="og:description" content="Inference grants for the public good. We fund capable, AI-native people working on important, measurable open problems whose progress is limited by the cost of compute.">
+<meta property="og:description" content="We fund AI inference for important open problems that benefit the public, starting with securing the software the world runs on, and publish every grant, dollar and milestone.">
+<meta property="og:url" content="https://openproblems.dev/">
+<link rel="canonical" href="https://openproblems.dev/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<style>:root{--accent:#C6F432}
-html{scroll-behavior:smooth}
-*{box-sizing:border-box}
-section[id]{scroll-margin-top:64px}
-body{margin:0;background:#000}
-a{color:#fff;text-decoration:none}a:hover{color:#C6F432}
-.op-card{transition:border-color .2s,background .2s}
-.op-card:hover{border-color:#C6F432 !important;background:#0b0b0b !important}
-.op-row:hover{background:#0b0b0b}
-::selection{background:#C6F432;color:#000}
-@media print{.op-noprint{display:none !important}.op-card,.op-row{break-inside:avoid}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script src="/versions.js" defer></script>
 </head>
 <body>
-<div style="background: #000; color: #fff; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; min-height: 100vh; width: 100%; box-sizing: border-box">
-
-<!-- terminal bar -->
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,0.92); border-bottom: 1px solid #262626; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">
-<div style="max-width: 1240px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between">
-<div style="display: flex; gap: 10px; align-items: center">
-<span style="display: inline-block; width: 10px; height: 10px; background: var(--accent)"></span>
-<span style="color: #fff; font-weight: 700">openproblems</span><span style="color: #8a8a8a">: ~/ inference_grants</span>
-</div>
-<nav class="op-noprint" style="display: flex; flex-wrap: wrap; gap: 8px 24px; color: #a3a3a3">
-<a href="#mission" style="color: #a3a3a3">[/] Mission</a>
-<a href="#who" style="color: #a3a3a3">[*] Who</a>
-<a href="#criteria" style="color: #a3a3a3">[+] Criteria</a>
-<a href="#funding" style="color: #a3a3a3">[^] Funding</a>
-<a href="#not" style="color: #a3a3a3">[x] Not funded</a>
-<a href="#apply" style="color: var(--accent)">[@] Apply &gt;</a>
+<header class="topbar">
+<div class="wrap">
+<a class="brand" href="index.html"><span class="brand-mark"></span><b>openproblems</b><span>: ~/ inference_grants</span></a>
+<nav class="nav" aria-label="Main">
+<a href="index.html#problems">[*] Problems</a>
+<a href="leaderboard.html">[#] Leaderboard</a>
+<a href="approach.html">[/] Approach</a>
+<a href="index.html#apply" class="cta">[@] Apply &gt;</a>
 </nav>
 </div>
 </header>
-
-<main style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
-
-<!-- hero -->
-<section style="padding: 96px 0 72px; border-bottom: 1px solid #262626">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a8a; display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 40px">
-<span>Open Problems // Inference grants for the public good</span>
-<span style="border: 1px solid #525252; padding: 2px 8px; color: #d4d4d4">Working draft — subject to Alex's approval</span>
-</div>
-<h1 style="margin: 0; font-size: clamp(44px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.035em; font-weight: 700; max-width: 1100px">They already know how to solve it. <span style="color: var(--accent)">We remove the compute constraint.</span></h1>
-<p style="margin: 40px 0 0; font-size: 22px; line-height: 1.5; color: #c4c4c4; max-width: 760px">We fund capable, AI-native people already working on important, measurable problems for the public good — whose progress is limited by the cost of inference, not by talent, commitment or commercial opportunity.</p>
-<div class="op-noprint" style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; font-family: 'JetBrains Mono', monospace; font-size: 14px">
-<a href="#apply" style="background: var(--accent); color: #000; padding: 16px 24px; font-weight: 700; display: inline-flex; gap: 12px; align-items: center">Apply for inference <span style="opacity: 0.6">&lt;enter&gt;</span></a>
-<a href="#criteria" style="border: 1px solid #525252; color: #fff; padding: 16px 24px; display: inline-flex; align-items: center">Read the criteria ↓</a>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow"><span>Open Problems // Inference grants for the public good</span><span class="tag">Working draft — subject to Alex's approval</span></div>
+<h1 class="h1">Important problems. Capable people. <span class="accent">Not enough compute.</span></h1>
+<p class="lede">We fund AI inference for open problems that benefit the public, starting with securing the software the world runs on. We back the people already solving them, and we publish every grant, dollar and milestone.</p>
+<div class="btns">
+<a class="btn primary" href="#problems">See the problems <span class="dim">&lt;enter&gt;</span></a>
+<a class="btn" href="leaderboard.html">View the leaderboard →</a>
 </div>
 </section>
 
-<!-- identity strip -->
-<section style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #262626; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #a3a3a3">
-<div style="flex: 1 1 260px; padding: 28px 24px 28px 0; border-right: 1px solid #262626"><div style="color: #fff; margin-bottom: 6px">Not an AI incubator.</div>We fund people already pushing these tools to their limit.</div>
-<div style="flex: 1 1 260px; padding: 28px 24px; border-right: 1px solid #262626"><div style="color: #fff; margin-bottom: 6px">Not an experimental grant.</div>Every allocation is tied to measurable milestones.</div>
-<div style="flex: 1 1 260px; padding: 28px 24px; border-right: 1px solid #262626"><div style="color: #fff; margin-bottom: 6px">Not a general charity.</div>We fund the work itself — never salaries or living costs.</div>
-<div style="flex: 1 1 260px; padding: 28px 0 28px 24px"><div style="color: var(--accent); margin-bottom: 6px">Model-agnostic.</div>Credits work across frontier models, not one provider.</div>
+<section class="strip">
+<div><b>Problems first.</b>We start from what needs solving, then find the people best placed to solve it.</div>
+<div><b>Funded by inference.</b>We pay for compute, never salaries or living costs.</div>
+<div><b>Measured by milestones.</b>Every allocation is tied to progress anyone can check.</div>
+<div><b class="accent">Fully in the open.</b>Every grant, amount and milestone is public.</div>
 </section>
 
-<!-- mission -->
-<section id="mission" style="padding: 96px 0; border-bottom: 1px solid #262626; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 280px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent)">[/] 01 — Mission</div>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0 0 28px; font-size: 44px; line-height: 1.08; letter-spacing: -0.02em; font-weight: 500">Some of the world's most important problems aren't being solved because the people capable of solving them can't afford the compute.</h2>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #b5b5b5; max-width: 760px">We provide AI inference resources to exceptional individuals and teams tackling open problems that benefit the public. They already know what they're doing, already know how AI can help them, and simply need the resources to do more of it.</p>
+<section class="section" id="problems">
+<div class="label">[*] 01 — Problems we fund</div>
+<div class="section-head">
+<h2 class="h2" style="max-width:720px">First round: securing the software everything runs on.</h2>
+<p class="body">AI is now finding software vulnerabilities faster than unpaid maintainers can fix them. That work is compute-bound, widely shared and neglected by markets, so it's where inference grants make the most measurable difference.</p>
 </div>
+<div class="callout">
+<div class="k">// why now</div>
+<div class="v">In October 2026, AI-assisted research uncovered critical flaws in PHP, the language behind roughly 70% of websites. In December, eight leading AI and technology companies jointly urged organizations to speed up the move to post-quantum cryptography. The attack surface is growing faster than the people defending it.</div>
+</div>
+<div class="cards" data-render="problem-cards"><div class="empty">// Loading problems…</div></div>
+<p class="footnote" style="margin-top:24px">Security is our first-round priority, not our only one. Each problem has a profile with what we'd fund, how we measure progress, and who's working on it.</p>
 </section>
 
-<!-- who we fund -->
-<section id="who" style="padding: 96px 0; border-bottom: 1px solid #262626">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 48px">
-<div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); margin-bottom: 20px">[*] 02 — Who we fund</div>
-<h2 style="margin: 0; font-size: 44px; letter-spacing: -0.02em; font-weight: 500; line-height: 1.08">AI-native builders on their second mountain.</h2>
+<section class="section" id="leaderboard">
+<div class="label">[#] 02 — Leaderboard</div>
+<div class="section-head">
+<h2 class="h2" style="max-width:720px">Every grant, and what it bought.</h2>
+<p class="body">Who we've funded, how much inference they've received, and how many of their milestones they've hit. Funding follows progress.</p>
 </div>
-<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #a3a3a3">Established people and teams with the stability to execute — already using frontier models daily and already maxing out what they can pay for.</p>
+<div data-render="leaderboard-mini"><div class="empty">// Loading grants…</div></div>
+<div class="btns" style="margin-top:32px"><a class="btn" href="leaderboard.html">Full leaderboard →</a></div>
+</section>
+
+<section class="section" id="funding">
+<div class="label">[^] 03 — How funding works</div>
+<div class="section-head">
+<h2 class="h2" style="max-width:720px">Funding follows evidence, not just the application.</h2>
+<p class="body">Inference is delivered through a model-agnostic platform (OpenRouter), so recipients pick the best model for each task and aren't locked into one provider.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<article class="op-card" style="flex: 1 1 360px; border: 1px solid #262626; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a">/01</div>
-<h3 style="margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.01em">Open-source infrastructure &amp; security engineers</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a3a3a3">Securing critical open-source projects and addressing emerging vulnerabilities with little commercial incentive behind them.</p>
-<div style="margin-top: auto; padding-top: 16px; border-top: 1px dashed #333; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; color: #d4d4d4">e.g. Hardening open-source libraries against AI-driven attacks</div>
-</article>
-<article class="op-card" style="flex: 1 1 360px; border: 1px solid #262626; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a">/02</div>
-<h3 style="margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.01em">Scientific researchers &amp; computational biologists</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a3a3a3">Using AI to analyze complex datasets and develop new approaches to difficult biological and medical problems.</p>
-<div style="margin-top: auto; padding-top: 16px; border-top: 1px dashed #333; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; color: #d4d4d4">e.g. Personalized treatments for children with rare genetic diseases</div>
-</article>
-<article class="op-card" style="flex: 1 1 360px; border: 1px solid #262626; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a">/03</div>
-<h3 style="margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.01em">Public-interest researchers &amp; data scientists</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a3a3a3">Applying AI to civic, economic and infrastructure problems where better answers improve policy and quality of life.</p>
-<div style="margin-top: auto; padding-top: 16px; border-top: 1px dashed #333; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; color: #d4d4d4">e.g. Why NYC subway construction costs far more than in peer cities</div>
-</article>
-<article class="op-card" style="flex: 1 1 360px; border: 1px solid #262626; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a">/04</div>
-<h3 style="margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.01em">Independent scientists &amp; researchers</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a3a3a3">Highly capable individuals pursuing hard problems in mathematics, physics and other disciplines who lack the compute budget to pursue them.</p>
-<div style="margin-top: auto; padding-top: 16px; border-top: 1px dashed #333; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; color: #d4d4d4">e.g. Resource-intensive open problems in math and physics</div>
-</article>
-<article class="op-card" style="flex: 1 1 360px; border: 1px solid #262626; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a">/05</div>
-<h3 style="margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.01em">Nonprofit &amp; mission-driven research teams</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a3a3a3">Established organizations with the talent to execute, whose existing budgets don't cover the inference they need.</p>
-<div style="margin-top: auto; padding-top: 16px; border-top: 1px dashed #333; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; color: #d4d4d4">Teams inside companies qualify when the work and outputs are public-benefit</div>
-</article>
-<article style="flex: 1 1 360px; border: 1px solid var(--accent); padding: 32px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">// common denominator</div>
-<p style="margin: 0; font-size: 22px; line-height: 1.35; letter-spacing: -0.01em">These are categories, not programs. What unites them is the nature of the work — and a real need for inference.</p>
-</article>
+<div class="stages">
+<div class="stage"><div class="k">STAGE 1 — INITIAL</div><div class="amt">$5K</div><p class="body" style="font-size:15px">Establish a baseline, test the approach and show early progress.</p></div>
+<div class="stage"><div class="k">STAGE 2 — EXPANSION</div><div class="amt">$10K</div><p class="body" style="font-size:15px">More resources once the evidence shows the approach is working.</p></div>
+<div class="stage"><div class="k">STAGE 3 — SCALE</div><div class="amt">$50K+</div><p class="body" style="font-size:15px">Back breakthroughs and work with substantial further potential.</p></div>
+</div>
+<div class="footnote">* Illustrative amounts — not approved grant tiers.</div>
+</section>
+
+<section class="section" id="criteria">
+<div class="label">[/] 04 — How we decide</div>
+<div class="section-head">
+<h2 class="h2" style="max-width:720px">Six requirements, published in full.</h2>
+<p class="body">Our criteria, exclusions and evaluation process are all public. <a class="accent" href="approach.html">Read our approach →</a></p>
+</div>
+<div class="rows">
+<div class="row"><div class="n">01</div><div class="t">Public benefit</div><div class="d">An important open problem that markets and traditional funding neglect.</div></div>
+<div class="row"><div class="n">02</div><div class="t">AI-native</div><div class="d">Already using frontier models productively, and already hitting usage limits.</div></div>
+<div class="row"><div class="n">03</div><div class="t">Compute bottleneck</div><div class="d">Inference is the missing ingredient, not talent, time or salary.</div></div>
+<div class="row"><div class="n">04</div><div class="t">Measurable</div><div class="d">A defined objective broken into milestones anyone can verify.</div></div>
+<div class="row"><div class="n">05</div><div class="t">Open by default</div><div class="d">Results are published or open-sourced. Security findings follow coordinated disclosure.</div></div>
+<div class="row"><div class="n">06</div><div class="t">Accountable</div><div class="d">Usage and progress are reported, and continued support depends on results.</div></div>
 </div>
 </section>
 
-<!-- criteria -->
-<section id="criteria" style="padding: 96px 0; border-bottom: 1px solid #262626">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); margin-bottom: 20px">[+] 03 — What we look for</div>
-<h2 style="margin: 0 0 48px; font-size: 44px; letter-spacing: -0.02em; font-weight: 500; line-height: 1.08; max-width: 820px">Six requirements. All of them, not some of them.</h2>
-<div style="border-top: 1px solid #262626">
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 28px 0; border-bottom: 1px solid #262626; align-items: baseline">
-<div style="flex: 0 0 64px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8a8a8a">01</div>
-<div style="flex: 1 1 280px; font-size: 26px; font-weight: 500">AI-native</div>
-<div style="flex: 2 1 420px; font-size: 16px; line-height: 1.6; color: #a3a3a3">Already uses frontier models productively in their domain, understands how model choice, prompting and compute drive results — and is hitting real usage limits.</div>
+<section class="section" id="apply">
+<div class="label">[@] 05 — Apply</div>
+<div class="split">
+<div style="flex:1 1 420px">
+<h2 class="h2" style="font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-bottom:24px">Show us the bottleneck.</h2>
+<p class="body" style="font-size:18px;max-width:520px">Strong applications read like an inference budget, not a wish list. Name the problem, the milestones, and exactly where more compute moves the work forward.</p>
+<div class="btns" style="margin-top:36px">
+<a class="btn primary" href="mailto:[YOUR CONTACT EMAIL]">Start an application →</a>
+<a class="btn" href="mailto:[YOUR CONTACT EMAIL]">Fund the fund ↗</a>
 </div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 28px 0; border-bottom: 1px solid #262626; align-items: baseline">
-<div style="flex: 0 0 64px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8a8a8a">02</div>
-<div style="flex: 1 1 280px; font-size: 26px; font-weight: 500">Public benefit</div>
-<div style="flex: 2 1 420px; font-size: 16px; line-height: 1.6; color: #a3a3a3">An open problem with meaningful societal value — science, public-interest technology, open-source infrastructure — that lacks commercial incentives or traditional funding.</div>
+<div class="footnote" style="margin-top:24px;font-size:13px">[YOUR CONTACT EMAIL]</div>
 </div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 28px 0; border-bottom: 1px solid #262626; align-items: baseline">
-<div style="flex: 0 0 64px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8a8a8a">03</div>
-<div style="flex: 1 1 280px; font-size: 26px; font-weight: 500">Compute bottleneck</div>
-<div style="flex: 2 1 420px; font-size: 16px; line-height: 1.6; color: #a3a3a3">Inference is the missing ingredient. Funding must unlock work that would otherwise be delayed, limited in scope, or impossible.</div>
-</div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 28px 0; border-bottom: 1px solid #262626; align-items: baseline">
-<div style="flex: 0 0 64px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8a8a8a">04</div>
-<div style="flex: 1 1 280px; font-size: 26px; font-weight: 500">Measurable &amp; decomposable</div>
-<div style="flex: 2 1 420px; font-size: 16px; line-height: 1.6; color: #a3a3a3">Not "solve cancer." A defined objective broken into verifiable milestones, so we can tell whether inference is producing real progress.</div>
-</div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 28px 0; border-bottom: 1px solid #262626; align-items: baseline">
-<div style="flex: 0 0 64px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8a8a8a">05</div>
-<div style="flex: 1 1 280px; font-size: 26px; font-weight: 500">Open by default</div>
-<div style="flex: 2 1 420px; font-size: 16px; line-height: 1.6; color: #a3a3a3">Outputs made possible by the grant are published, open-sourced or shared freely. Creators get the credit; the public gets the benefit.</div>
-</div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 28px 0; border-bottom: 1px solid #262626; align-items: baseline">
-<div style="flex: 0 0 64px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8a8a8a">06</div>
-<div style="flex: 1 1 280px; font-size: 26px; font-weight: 500">Accountable</div>
-<div style="flex: 2 1 420px; font-size: 16px; line-height: 1.6; color: #a3a3a3">Agrees to reasonable monitoring of inference usage and progress. Continued support depends on responsible use and meaningful results.</div>
-</div>
-</div>
-<div style="margin-top: 40px; padding: 28px 32px; border: 1px solid #262626; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); flex: 0 0 auto">&gt; the key question</div>
-<div style="font-size: 24px; letter-spacing: -0.01em; flex: 1 1 480px">What becomes possible with this grant that would not otherwise happen?</div>
-</div>
-</section>
-
-<!-- funding -->
-<section id="funding" style="padding: 96px 0; border-bottom: 1px solid #262626">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); margin-bottom: 20px">[^] 04 — How funding works</div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 48px">
-<h2 style="margin: 0; font-size: 44px; letter-spacing: -0.02em; font-weight: 500; line-height: 1.08; max-width: 720px">Funding follows evidence, not just the application.</h2>
-<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #a3a3a3">Inference is delivered through a flexible, model-agnostic platform (OpenRouter), so recipients pick the best model for each task and aren't locked into one provider.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; border: 1px solid #262626">
-<div style="flex: 1 1 300px; padding: 36px 32px; border-right: 1px solid #262626; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a">STAGE 1 — INITIAL</div>
-<div style="font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1">$5K</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a3a3a3">Establish a baseline, test the approach and demonstrate early progress.</p>
-</div>
-<div style="flex: 1 1 300px; padding: 36px 32px; border-right: 1px solid #262626; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a">STAGE 2 — EXPANSION</div>
-<div style="font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1">$10K</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a3a3a3">Increase resources when evidence shows the approach is working.</p>
-</div>
-<div style="flex: 1 1 300px; padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; background: #0b0b0b">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">STAGE 3 — SCALE</div>
-<div style="font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--accent)">$50K+</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a3a3a3">Back demonstrated breakthroughs and work with substantial further potential.</p>
-</div>
-</div>
-<div style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a">* Illustrative amounts — not approved grant tiers.</div>
-
-<div style="margin-top: 72px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #d4d4d4; margin-bottom: 20px">// we measure impact, not consumption</div>
-<div style="display: flex; flex-wrap: wrap; gap: 1px; background: #262626; border: 1px solid #262626">
-<div style="flex: 1 1 200px; background: #000; padding: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a; margin-bottom: 10px">INPUT</div><div style="font-size: 16px; line-height: 1.5">How much inference was provided?</div></div>
-<div style="flex: 1 1 200px; background: #000; padding: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a; margin-bottom: 10px">ACTIVITY</div><div style="font-size: 16px; line-height: 1.5">What work was performed?</div></div>
-<div style="flex: 1 1 200px; background: #000; padding: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a; margin-bottom: 10px">OUTPUT</div><div style="font-size: 16px; line-height: 1.5">What was produced?</div></div>
-<div style="flex: 1 1 200px; background: #000; padding: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a; margin-bottom: 10px">OUTCOME</div><div style="font-size: 16px; line-height: 1.5">What changed as a result?</div></div>
-<div style="flex: 1 1 200px; background: #000; padding: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 10px">ADDITIONALITY</div><div style="font-size: 16px; line-height: 1.5">What wouldn't have happened without it?</div></div>
-</div>
-</section>
-
-<!-- not funded -->
-<section id="not" style="padding: 96px 0; border-bottom: 1px solid #262626; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 280px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); margin-bottom: 20px">[x] 05 — What we don't fund</div>
-<h2 style="margin: 0; font-size: 44px; letter-spacing: -0.02em; font-weight: 500; line-height: 1.08">Exciting isn't the same as fundable.</h2>
-</div>
-<div style="flex: 2 1 560px; font-family: 'JetBrains Mono', monospace; font-size: 14px">
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #262626"><div style="flex: 1 1 260px; color: #fff">✕ First-time AI experimentation</div><div style="flex: 1 1 260px; color: #8a8a8a">No demonstrated ability to use inference well</div></div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #262626"><div style="flex: 1 1 260px; color: #fff">✕ Primarily private commercial gain</div><div style="flex: 1 1 260px; color: #8a8a8a">We don't subsidize ordinary product development</div></div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #262626"><div style="flex: 1 1 260px; color: #fff">✕ Vague ambitions ("solve cancer")</div><div style="flex: 1 1 260px; color: #8a8a8a">No concrete milestones or measurable outcomes</div></div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #262626"><div style="flex: 1 1 260px; color: #fff">✕ No real compute bottleneck</div><div style="flex: 1 1 260px; color: #8a8a8a">More inference wouldn't change the outcome</div></div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #262626"><div style="flex: 1 1 260px; color: #fff">✕ Living expenses or salaries</div><div style="flex: 1 1 260px; color: #8a8a8a">We fund the work, not personal livelihoods</div></div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #262626"><div style="flex: 1 1 260px; color: #fff">✕ Unwilling to share results</div><div style="flex: 1 1 260px; color: #8a8a8a">The public should benefit from what it funds</div></div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #262626"><div style="flex: 1 1 260px; color: #fff">✕ Unwilling to permit oversight</div><div style="flex: 1 1 260px; color: #8a8a8a">We need to verify responsible use and progress</div></div>
-<div class="op-row" style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #262626"><div style="flex: 1 1 260px; color: #fff">✕ No credible execution plan</div><div style="flex: 1 1 260px; color: #8a8a8a">Resources go to people who can deliver</div></div>
-</div>
-</section>
-
-<!-- apply -->
-<section id="apply" style="padding: 96px 0; border-bottom: 1px solid #262626">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); margin-bottom: 20px">[@] 06 — Apply</div>
-<div style="display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 420px">
-<h2 style="margin: 0 0 24px; font-size: 56px; letter-spacing: -0.03em; font-weight: 700; line-height: 1">Show us the bottleneck.</h2>
-<p style="margin: 0 0 36px; font-size: 18px; line-height: 1.6; color: #a3a3a3; max-width: 520px">Strong applications read like an inference budget, not a wish list. Tell us exactly where more compute moves the work forward.</p>
-<div class="op-noprint" style="display: flex; flex-wrap: wrap; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px">
-<a href="mailto:[YOUR CONTACT EMAIL]" style="background: var(--accent); color: #000; padding: 16px 24px; font-weight: 700">Start an application →</a>
-<a href="mailto:[YOUR CONTACT EMAIL]" style="border: 1px solid #525252; color: #fff; padding: 16px 24px">Fund the fund ↗</a>
-</div>
-<div style="margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8a8a8a">[YOUR CONTACT EMAIL] · [YOUR WEBSITE]</div>
-</div>
-<div style="flex: 1 1 420px; border: 1px solid #262626; padding: 32px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.9; color: #d4d4d4">
-<div style="color: #8a8a8a; margin-bottom: 12px">$ cat application.md</div>
-<div><span style="color: var(--accent)">&gt;</span> The specific problem you're solving</div>
-<div><span style="color: var(--accent)">&gt;</span> Intermediate milestones that prove progress</div>
-<div><span style="color: var(--accent)">&gt;</span> Which models you'll use, and for what tasks</div>
-<div><span style="color: var(--accent)">&gt;</span> Expected inference volume and cost</div>
-<div><span style="color: var(--accent)">&gt;</span> Why your current resources fall short</div>
-<div><span style="color: var(--accent)">&gt;</span> What you'll share openly when it's done</div>
+<div class="term">
+<div class="p">$ cat application.md</div>
+<div><span class="a">&gt;</span> Which problem you're working on</div>
+<div><span class="a">&gt;</span> Intermediate milestones that prove progress</div>
+<div><span class="a">&gt;</span> Which models you'll use, and for what tasks</div>
+<div><span class="a">&gt;</span> Expected inference volume and cost</div>
+<div><span class="a">&gt;</span> Why your current resources fall short</div>
+<div><span class="a">&gt;</span> What you'll share openly when it's done</div>
 </div>
 </div>
 </section>
-
-<!-- philosophy / footer -->
-<footer style="padding: 96px 0 48px">
-<p style="margin: 0 0 72px; font-size: clamp(28px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 500; max-width: 1060px">A mechanism for finding exceptional people with important problems — <span style="color: #8a8a8a">and removing the compute constraint that's holding them back.</span></p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; border-top: 1px solid #262626; padding-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a8a8a">
-<span>Open Problems — Inference grants for the public good</span>
-<span>Working draft · Nov 2026</span>
-</div>
+<footer class="foot">
+<p class="big">A mechanism for finding exceptional people with important problems — <span class="muted">and removing the compute constraint that's holding them back.</span></p>
+<div class="base"><span>Open Problems — Inference grants for the public good</span><span><a href="approach.html" class="muted">How we decide</a> · <a href="leaderboard.html" class="muted">Leaderboard</a> · Working draft · Dec 2026</span></div>
 </footer>
-
 </main>
-</div>
 </body>
 </html>
