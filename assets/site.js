@@ -58,7 +58,7 @@
   function renderShare(el, d, grants) {
     const total = grants.reduce((a, g) => a + g.received_usd, 0) || 1;
     const parts = d.problems.map((p) => ({ p, v: grants.filter((g) => g.problem === p.id).reduce((a, g) => a + g.received_usd, 0) })).filter((x) => x.v > 0);
-    el.innerHTML = `<div class="mono" style="font-size:13px;color:#d4d4d4">Share of funding by problem</div>
+    el.innerHTML = `<div class="mono" style="font-size:13px;color:#C9D8CE">Share of funding by problem</div>
       <div class="sharebar" role="img" aria-label="Share of funding by problem: ${parts.map((x) => esc(x.p.title) + ' ' + Math.round(100 * x.v / total) + '%').join(', ')}">
         ${parts.map((x) => `<div class="seg" data-tip="${esc(`<b>${x.p.title}</b><br>${usdFull(x.v)} · ${Math.round(100 * x.v / total)}%`)}" style="flex:${x.v};background:${esc(x.p.color)}"></div>`).join('')}
       </div>

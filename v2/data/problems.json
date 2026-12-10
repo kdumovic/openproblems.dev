@@ -1,0 +1,116 @@
+[
+  {
+    "id": "open-source-security",
+    "title": "Hardening load-bearing open source",
+    "short": "Find, triage and patch vulnerabilities in the open-source code everything depends on.",
+    "priority": true,
+    "color": "#338ced",
+    "summary": "A small number of open-source packages carry a huge share of the world's software, and many are maintained by unpaid volunteers. AI is now finding vulnerabilities in them faster than maintainers can fix them. We fund the work of closing that gap: hardening widely used, internet-facing packages, especially those with a known vulnerability backlog and no one paid to clear it.",
+    "why_compute": "Finding, triaging and patching flaws at scale is compute-bound work: agentic vulnerability discovery, large-scale fuzzing and dependency analysis all burn inference. The benefit is shared by everyone, which is exactly why markets neglect it.",
+    "directions": [
+      "Maintenance and hardening of scientific and infrastructure libraries the ecosystem quietly depends on",
+      "Agentic discovery and large-scale fuzzing in the OSS-Fuzz mold, with triage that turns findings into merged patches",
+      "Ecosystem-scale dependency and reachability analysis, so maintainers fix what is actually exploitable first"
+    ],
+    "measures": [
+      "Vulnerabilities found, triaged and patched upstream",
+      "Packages hardened and downstream dependents protected",
+      "Backlog cleared, measured by open security issues before and after"
+    ]
+  },
+  {
+    "id": "post-quantum",
+    "title": "Post-quantum migration",
+    "short": "Move critical open-source cryptography to post-quantum standards before it's too late.",
+    "priority": true,
+    "color": "#e76624",
+    "summary": "Data encrypted today can be harvested now and decrypted later. Governments and the largest technology companies are now urging organizations to move to NIST's post-quantum cryptography standards as soon as possible. The open-source libraries, protocols and tools that most of the internet relies on need to make that move too, and most have no budget to do it.",
+    "why_compute": "Migration starts with finding every place old cryptography is used across large codebases and their dependencies, then rewriting, testing and reviewing the changes. That inventory-and-upgrade loop is exactly where models can do the heavy lifting.",
+    "directions": [
+      "Inventorying cryptographic usage across critical open-source projects and their dependency trees",
+      "Upgrading widely used libraries and protocol implementations to NIST post-quantum algorithms",
+      "Test suites, interoperability checks and migration guides other maintainers can reuse"
+    ],
+    "measures": [
+      "Projects and lines of code migrated to post-quantum standards",
+      "Upgrades merged upstream and shipped in releases",
+      "Reusable tooling and guides adopted by other projects"
+    ]
+  },
+  {
+    "id": "formal-verification",
+    "title": "Provably secure systems",
+    "short": "Machine-checked proofs of security properties for the real systems we rely on.",
+    "priority": true,
+    "color": "#00a888",
+    "summary": "Testing shows a system usually works. A proof shows it can't fail in specific ways. We fund formal verification aimed at the security properties of real systems, such as verified kernels, cryptographic code and protocol implementations, not just mathematical correctness in the abstract.",
+    "why_compute": "Writing specifications and proofs has always been slow and expensive. Models can now draft proofs, search for counterexamples and repair failing proof steps, turning months of expert effort into something compute can accelerate.",
+    "directions": [
+      "Verified implementations of cryptographic primitives and protocols",
+      "Security proofs for kernels, parsers and other attack-surface code",
+      "Proof tooling and libraries that make the next verification cheaper"
+    ],
+    "measures": [
+      "Properties proven and components verified",
+      "Bugs or specification flaws found along the way",
+      "Verified code adopted in production systems"
+    ]
+  },
+  {
+    "id": "rare-disease",
+    "title": "Treatments for rare genetic diseases",
+    "short": "Personalized therapies for children with conditions too rare for the market to serve.",
+    "priority": false,
+    "color": "#d28e05",
+    "summary": "Most rare genetic diseases affect too few people to attract commercial drug development. Small teams are now designing personalized treatments for individual children, and every one they build makes the next one faster and cheaper to develop.",
+    "why_compute": "Analyzing genomic data, searching the literature and designing candidate therapies all require repeated, large-scale model runs that a small team's budget can't cover.",
+    "directions": [
+      "Variant interpretation and target identification for individual patients",
+      "Candidate design and screening for personalized therapies",
+      "Open pipelines that make the next treatment cheaper to develop"
+    ],
+    "measures": [
+      "Patients with a characterized target or candidate therapy",
+      "Time and cost per candidate, before and after",
+      "Methods and data published for other teams to reuse"
+    ]
+  },
+  {
+    "id": "infrastructure-costs",
+    "title": "Why public infrastructure costs so much",
+    "short": "Explaining why building transit and public works in the US costs far more than in peer cities.",
+    "priority": false,
+    "color": "#e24d8b",
+    "summary": "New York builds subways at a multiple of the cost of comparable cities, and nobody can fully explain why. Better answers could save billions in public money and change how cities plan, procure and build.",
+    "why_compute": "The evidence is buried in thousands of contracts, budgets, environmental reviews and meeting records. Reading and structuring them at that scale is a job for models, not interns.",
+    "directions": [
+      "Structured datasets built from procurement, budget and planning documents",
+      "Cost comparisons across cities, line by line and phase by phase",
+      "Open findings policymakers and journalists can use"
+    ],
+    "measures": [
+      "Documents processed into open, structured data",
+      "Cost drivers identified and quantified",
+      "Findings cited in policy or planning decisions"
+    ]
+  },
+  {
+    "id": "open-science",
+    "title": "Open problems in math and physics",
+    "short": "Hard, well-defined scientific problems where models can now search, test and prove.",
+    "priority": false,
+    "color": "#9887ef",
+    "summary": "Some long-standing problems in mathematics and physics are now within reach of researchers who know how to use models to search, conjecture, compute and check. We fund the ones with clear, verifiable targets.",
+    "why_compute": "Exploring large search spaces, running many conjecture-and-check iterations and comparing models on the same problem all take far more inference than an individual researcher can buy.",
+    "directions": [
+      "Computer-assisted proofs and counterexample searches",
+      "Simulation and model-driven exploration of open physical questions",
+      "Open datasets and tools from the search process"
+    ],
+    "measures": [
+      "Results proven, refuted or formally checked",
+      "Papers, proofs and code published openly",
+      "Tools reused by other researchers"
+    ]
+  }
+]

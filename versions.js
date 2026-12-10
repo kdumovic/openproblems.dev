@@ -9,7 +9,8 @@
 (function () {
   var VERSIONS = [
     { label: 'v1 · Dec 9, 2026', path: '/v1/' },
-    { label: 'v2 · Dec 9, 2026', path: '/' }
+    { label: 'v2 · Dec 9, 2026', path: '/v2/' },
+    { label: 'v3 · Dec 9, 2026', path: '/' }
   ];
 
   var here = location.pathname;
@@ -19,8 +20,8 @@
   var bar = document.createElement('div');
   bar.setAttribute('style', [
     'display:flex', 'justify-content:flex-end', 'align-items:center', 'gap:6px',
-    'padding:3px 12px', 'background:#000', 'border-bottom:1px solid #1a1a1a',
-    "font:11px/1.4 'JetBrains Mono',ui-monospace,monospace", 'color:#6b6b6b'
+    'padding:3px 12px', 'background:transparent', 'border-bottom:1px solid rgba(255,255,255,.08)',
+    "font:11px/1.4 'JetBrains Mono',ui-monospace,monospace", 'color:rgba(255,255,255,.4)'
   ].join(';'));
 
   var label = document.createElement('label');
@@ -30,7 +31,7 @@
   var select = document.createElement('select');
   select.id = 'op-version';
   select.setAttribute('style', [
-    'background:#000', 'color:#8a8a8a', 'border:1px solid #262626', 'border-radius:3px',
+    'background:transparent', 'color-scheme:dark', 'color:rgba(255,255,255,.55)', 'border:1px solid rgba(255,255,255,.15)', 'border-radius:3px',
     'font:inherit', 'padding:1px 4px', 'cursor:pointer'
   ].join(';'));
   VERSIONS.slice().reverse().forEach(function (v) {
