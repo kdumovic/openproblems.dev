@@ -1,0 +1,139 @@
+{
+  "as_of": "2026-12-09",
+  "note": "EXAMPLE DATA. Every grant below is invented to show how the leaderboard works. Replace this file with real grants before announcing the site. Remove \"example\": true from a grant once it is real.",
+  "grants": [
+    {
+      "id": "ex-sci-python-fuzz",
+      "example": true,
+      "project": "Fuzzing the scientific Python stack",
+      "team": "Example team A",
+      "problem": "open-source-security",
+      "received_usd": 65000,
+      "stage": 3,
+      "started": "2026-01",
+      "summary": "Continuous fuzzing and triage across widely used numerical and data libraries, with fixes sent upstream.",
+      "milestones": [
+        {"t": "Fuzz harnesses for 10 core packages", "done": true},
+        {"t": "First 25 findings triaged and reported", "done": true},
+        {"t": "20 patches merged upstream", "done": true},
+        {"t": "Harnesses adopted into upstream CI", "done": true},
+        {"t": "Expand to 25 packages", "done": false}
+      ]
+    },
+    {
+      "id": "ex-pqc-inventory",
+      "example": true,
+      "project": "Post-quantum inventory for package registries",
+      "team": "Example team B",
+      "problem": "post-quantum",
+      "received_usd": 15000,
+      "stage": 2,
+      "started": "2026-06",
+      "summary": "Mapping where pre-quantum cryptography is used across the most-depended-on packages in two registries.",
+      "milestones": [
+        {"t": "Scanner for classical crypto usage", "done": true},
+        {"t": "Inventory of top 1,000 packages", "done": true},
+        {"t": "Public dashboard of migration status", "done": false},
+        {"t": "First 10 migration PRs merged", "done": false}
+      ]
+    },
+    {
+      "id": "ex-tls-pqc",
+      "example": true,
+      "project": "Post-quantum upgrade for an embedded TLS library",
+      "team": "Example maintainer C",
+      "problem": "post-quantum",
+      "received_usd": 5000,
+      "stage": 1,
+      "started": "2026-10",
+      "summary": "Adding NIST post-quantum key exchange to a small TLS library used in IoT devices.",
+      "milestones": [
+        {"t": "Prototype hybrid key exchange", "done": true},
+        {"t": "Interoperability tests", "done": false},
+        {"t": "Release with post-quantum support", "done": false}
+      ]
+    },
+    {
+      "id": "ex-verified-parser",
+      "example": true,
+      "project": "Verified parser for a common file format",
+      "team": "Example team D",
+      "problem": "formal-verification",
+      "received_usd": 15000,
+      "stage": 2,
+      "started": "2026-04",
+      "summary": "A drop-in parser with machine-checked memory-safety and correctness proofs.",
+      "milestones": [
+        {"t": "Formal specification", "done": true},
+        {"t": "Verified core parser", "done": true},
+        {"t": "Performance parity with existing parser", "done": false},
+        {"t": "Adopted by one downstream project", "done": false}
+      ]
+    },
+    {
+      "id": "ex-reachability",
+      "example": true,
+      "project": "Reachability analysis at ecosystem scale",
+      "team": "Example team E",
+      "problem": "open-source-security",
+      "received_usd": 5000,
+      "stage": 1,
+      "started": "2026-09",
+      "summary": "Determining which published vulnerabilities are actually reachable from real applications.",
+      "milestones": [
+        {"t": "Call-graph pipeline for one ecosystem", "done": true},
+        {"t": "Reachability results for 500 advisories", "done": false},
+        {"t": "Open dataset published", "done": false}
+      ]
+    },
+    {
+      "id": "ex-rare-variant",
+      "example": true,
+      "project": "Variant-to-therapy pipeline for ultra-rare conditions",
+      "team": "Example lab F",
+      "problem": "rare-disease",
+      "received_usd": 15000,
+      "stage": 2,
+      "started": "2026-03",
+      "summary": "An open pipeline from a patient's genome to a shortlist of candidate personalized therapies.",
+      "milestones": [
+        {"t": "Pipeline run on 5 patient cases", "done": true},
+        {"t": "Candidate shortlist reviewed by clinicians", "done": true},
+        {"t": "Methods paper published", "done": false},
+        {"t": "Pipeline released as open source", "done": false}
+      ]
+    },
+    {
+      "id": "ex-transit-costs",
+      "example": true,
+      "project": "Line-by-line transit cost database",
+      "team": "Example researcher G",
+      "problem": "infrastructure-costs",
+      "received_usd": 5000,
+      "stage": 1,
+      "started": "2026-08",
+      "summary": "Structuring contracts and budgets from major transit projects into a comparable, open dataset.",
+      "milestones": [
+        {"t": "2,000 documents processed", "done": true},
+        {"t": "Cost breakdown for 3 projects", "done": true},
+        {"t": "Cross-city comparison published", "done": false}
+      ]
+    },
+    {
+      "id": "ex-combinatorics",
+      "example": true,
+      "project": "Counterexample search in extremal combinatorics",
+      "team": "Example mathematician H",
+      "problem": "open-science",
+      "received_usd": 5000,
+      "stage": 1,
+      "started": "2026-11",
+      "summary": "Model-guided search for counterexamples to a family of open conjectures.",
+      "milestones": [
+        {"t": "Search framework and baselines", "done": false},
+        {"t": "First conjecture tested to new bounds", "done": false},
+        {"t": "Results and code published", "done": false}
+      ]
+    }
+  ]
+}

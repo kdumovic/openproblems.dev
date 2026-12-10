@@ -10,13 +10,16 @@
   const exTag = (g) => (g.example ? '<span class="ex">Example</span>' : '');
 
   async function load() {
-    const [problems, grantsDoc] = await Promise.all([
+    const [pdoc, grantsDoc] = await Promise.all([
       fetch(root + 'data/problems.json').then((r) => r.json()),
       fetch(root + 'data/grants.json').then((r) => r.json()),
     ]);
+    const categories = pdoc.categories || [];
+    const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
+    const problems = (pdoc.problems || []).map((p) => ({ ...p, cat: catById[p.category] || { title: '', color: '#8FA89A' }, color: (catById[p.category] || {}).color || '#8FA89A' }));
     const byId = Object.fromEntries(problems.map((p) => [p.id, p]));
     const grants = (grantsDoc.grants || []).filter((g) => byId[g.problem]);
-    return { problems, byId, grants, asOf: grantsDoc.as_of };
+    return { problems, categories, catById, byId, grants, asOf: grantsDoc.as_of };
   }
 
   function statsFor(problem, grants) {
@@ -43,23 +46,33 @@
 
   /* ---------- problem cards ---------- */
   function renderProblemCards(el, d) {
-    el.innerHTML = d.problems.map((p, i) => {
+    el.innerHTML = d.problems.filter((p) => p.priority).map((p, i) => {
       const s = statsFor(p, d.grants);
       return `<a class="card" href="${problemUrl(p.id)}">
-        <div class="top"><span style="display:inline-flex;gap:10px;align-items:center"><span class="dot" style="background:${esc(p.color)}"></span>/${String(i + 1).padStart(2, '0')}</span>${p.priority ? '<span class="tag hot">First-round priority</span>' : ''}</div>
+        <div class="top"><span style="display:inline-flex;gap:10px;align-items:center"><span class="dot" style="background:${esc(p.color)}"></span>/${String(i + 1).padStart(2, '0')}</span><span class="tag hot">Batch 1 priority</span></div>
         <h3>${esc(p.title)}</h3>
         <p class="body" style="font-size:15px">${esc(p.short)}</p>
+        <div class="test-line"><span class="k">// the test</span> ${esc(p.test)}</div>
         <div class="foot"><span>${s.count} grant${s.count === 1 ? '' : 's'}</span><span>${usd(s.total)} allocated</span><span class="go">Profile →</span></div>
       </a>`;
+    }).join('');
+  }
+
+  function renderProblemList(el, d) {
+    el.innerHTML = d.categories.filter((c) => !c.priority).map((c) => {
+      const ps = d.problems.filter((p) => p.category === c.id && !p.priority);
+      if (!ps.length) return '';
+      return `<div class="plist-group"><div class="plist-cat"><i class="dot" style="background:${esc(c.color)}"></i>${esc(c.title)}</div>
+        ${ps.map((p) => `<a class="plist-row" href="${problemUrl(p.id)}"><span class="plist-t">${esc(p.title)}</span><span class="plist-d">${esc(p.short)}</span><span class="plist-test">${esc(p.test)}</span><span class="go">→</span></a>`).join('')}</div>`;
     }).join('');
   }
 
   /* ---------- share bar ---------- */
   function renderShare(el, d, grants) {
     const total = grants.reduce((a, g) => a + g.received_usd, 0) || 1;
-    const parts = d.problems.map((p) => ({ p, v: grants.filter((g) => g.problem === p.id).reduce((a, g) => a + g.received_usd, 0) })).filter((x) => x.v > 0);
-    el.innerHTML = `<div class="mono" style="font-size:13px;color:#C9D8CE">Share of funding by problem</div>
-      <div class="sharebar" role="img" aria-label="Share of funding by problem: ${parts.map((x) => esc(x.p.title) + ' ' + Math.round(100 * x.v / total) + '%').join(', ')}">
+    const parts = d.categories.map((p) => ({ p, v: grants.filter((g) => d.byId[g.problem].category === p.id).reduce((a, g) => a + g.received_usd, 0) })).filter((x) => x.v > 0);
+    el.innerHTML = `<div class="mono" style="font-size:13px;color:#C9D8CE">Share of funding by area</div>
+      <div class="sharebar" role="img" aria-label="Share of funding by area: ${parts.map((x) => esc(x.p.title) + ' ' + Math.round(100 * x.v / total) + '%').join(', ')}">
         ${parts.map((x) => `<div class="seg" data-tip="${esc(`<b>${x.p.title}</b><br>${usdFull(x.v)} · ${Math.round(100 * x.v / total)}%`)}" style="flex:${x.v};background:${esc(x.p.color)}"></div>`).join('')}
       </div>
       <div class="legend">${parts.map((x) => `<span><i class="dot" style="background:${esc(x.p.color)}"></i>${esc(x.p.title)} · ${Math.round(100 * x.v / total)}%</span>`).join('')}</div>`;
@@ -80,10 +93,10 @@
         return `<tr>
           <td class="rk">${i + 1}</td>
           <td class="proj"><a href="${problemUrl(p.id)}#${esc(g.id)}">${esc(g.project)}</a>${exTag(g)}<div class="by">by ${esc(g.team)} · since ${esc(g.started)}</div></td>
-          <td class="prob"><span><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.title)}</span></td>
+          <td class="prob"><span><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.title)}</span><div class="muted" style="margin:4px 0 0 18px;font-size:11px">${esc(p.cat.title)}</div></td>
           <td class="cell-w"><div class="num">${usdFull(g.received_usd)}</div><div class="bar money"><i style="width:${(100 * g.received_usd / max).toFixed(1)}%"></i></div></td>
           <td class="cell-w"><div class="num">${pct(g)}% <span class="muted">· ${doneCount(g)}/${m.length} milestones</span></div><div class="bar prog"><i style="width:${pct(g)}%"></i></div></td>
-          <td class="num">${g.stage}</td>
+          <td class="num" style="text-transform:capitalize">${esc(g.stage)}</td>
         </tr>`;
       }).join('')}</tbody></table></div>`;
   }
@@ -106,19 +119,19 @@
           <button type="button" data-sort="newest" aria-pressed="false">Newest</button>
         </div>
         ${opts.compact ? '' : `<div class="chips" role="group" aria-label="Filter by problem">
-          <button type="button" data-problem="all" aria-pressed="true">All problems</button>
-          ${d.problems.map((p) => `<button type="button" data-problem="${esc(p.id)}" aria-pressed="false"><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.title)}</button>`).join('')}
+          <button type="button" data-problem="all" aria-pressed="true">All areas</button>
+          ${d.categories.filter((c) => d.grants.some((g) => d.byId[g.problem].category === c.id)).map((p) => `<button type="button" data-problem="${esc(p.id)}" aria-pressed="false"><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.title)}</button>`).join('')}
         </div>`}
       </div>
       <div data-table></div>`;
 
     function draw() {
-      let rows = d.grants.filter((g) => state.problem === 'all' || g.problem === state.problem).slice().sort(SORTS[state.sort]);
+      let rows = d.grants.filter((g) => state.problem === 'all' || d.byId[g.problem].category === state.problem).slice().sort(SORTS[state.sort]);
       if (opts.limit) rows = rows.slice(0, opts.limit);
       el.querySelector('[data-table]').innerHTML = tableHTML(rows, d);
       const statsEl = el.querySelector('[data-stats]');
       if (statsEl) {
-        const all = d.grants.filter((g) => state.problem === 'all' || g.problem === state.problem);
+        const all = d.grants.filter((g) => state.problem === 'all' || d.byId[g.problem].category === state.problem);
         const total = all.reduce((a, g) => a + g.received_usd, 0);
         const ms = all.reduce((a, g) => a + (g.milestones || []).length, 0);
         const md = all.reduce((a, g) => a + doneCount(g), 0);
@@ -156,15 +169,16 @@
     const md = gs.reduce((a, g) => a + doneCount(g), 0);
     el.innerHTML = `
       <section class="hero">
-        <div class="eyebrow"><a href="${root}index.html#problems" class="muted">← All problems</a><span style="display:inline-flex;gap:10px;align-items:center"><i class="dot" style="background:${esc(p.color)}"></i>Problem /${String(idx + 1).padStart(2, '0')}</span>${p.priority ? '<span class="tag hot">First-round priority</span>' : ''}</div>
+        <div class="eyebrow"><a href="${root}index.html#problems" class="muted">← All problems</a><span style="display:inline-flex;gap:10px;align-items:center"><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.cat.title)}</span>${p.priority ? '<span class="tag hot">Batch 1 priority</span>' : ''}</div>
         <h1 class="h1" style="font-size:clamp(40px,6vw,80px)">${esc(p.title)}</h1>
         <p class="lede">${esc(p.summary)}</p>
       </section>
-      <div class="stats" style="margin-top:40px">
+      <div class="stats" style="margin-top:0">
         <div class="stat"><div class="k">Grants</div><div class="v">${s.count}</div></div>
         <div class="stat"><div class="k">Inference granted</div><div class="v">${usdFull(s.total)}</div></div>
         <div class="stat"><div class="k">Milestones hit</div><div class="v">${md}<span class="muted" style="font-size:20px"> / ${ms}</span></div></div>
       </div>
+      <div class="callout" style="margin-top:40px"><div class="k">// the test</div><div class="v" style="color:#EAF2EC;font-size:22px">${esc(p.test)}</div></div>
       <section class="section split" style="padding-top:56px">
         <div class="side"><div class="label">[~] Why it's compute-bound</div></div>
         <div class="main"><p class="lede" style="font-size:20px">${esc(p.why_compute)}</p></div>
@@ -183,7 +197,7 @@
         ${exampleBanner(gs)}
         ${gs.length ? `<div class="cards">${gs.map((g) => `
           <article class="card grant" id="${esc(g.id)}">
-            <div class="meta"><span>${esc(g.team)}</span><span>since ${esc(g.started)}</span><span>stage ${g.stage}</span>${exTag(g)}</div>
+            <div class="meta"><span>${esc(g.team)}</span><span>since ${esc(g.started)}</span><span>${esc(g.stage)} allocation</span>${exTag(g)}</div>
             <h3>${esc(g.project)}</h3>
             <p class="body" style="font-size:15px">${esc(g.summary)}</p>
             <div style="display:flex;flex-wrap:wrap;gap:16px 32px">
@@ -192,7 +206,7 @@
             </div>
             <ul class="ms">${(g.milestones || []).map((m) => `<li class="${m.done ? 'done' : ''}">${esc(m.t)}</li>`).join('')}</ul>
           </article>`).join('')}</div>`
-        : `<div class="empty">// No grants here yet. Working on this problem? <a class="accent" href="${root}index.html#apply">Apply →</a></div>`}
+        : `<div class="empty">// No grants here yet. Working on this problem? <a class="accent" href="${root}index.html#apply">Send a concept note →</a> Know someone who should be? <a class="accent" href="${root}index.html#refer">Refer them →</a></div>`}
       </section>`;
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 50); }
   }
@@ -212,6 +226,7 @@
       return;
     }
     if (targets.cards) renderProblemCards(targets.cards, d);
+    const pl = document.querySelector('[data-render="problem-list"]'); if (pl) renderProblemList(pl, d);
     if (targets.lb) renderLeaderboard(targets.lb, d);
     if (targets.lbMini) { targets.lbMini.insertAdjacentHTML('beforebegin', exampleBanner(d.grants)); renderLeaderboard(targets.lbMini, d, { compact: true, limit: 5 }); }
     if (targets.problem) renderProblemPage(targets.problem, d);
@@ -227,7 +242,7 @@
 
 /* Home page: highlight the menu item for the section in view. */
 (function () {
-  const SECTION = { mission: 'mission', projects: 'problems', leaderboard: 'leaderboard', funding: 'funding', criteria: 'criteria' };
+  const SECTION = { mission: 'mission', projects: 'problems', leaderboard: 'leaderboard', funding: 'support', criteria: 'criteria' };
   const isHome = /(^|\/)(index\.html)?$/.test(location.pathname);
   if (!isHome) return;
   const pairs = [...document.querySelectorAll('.nav a[data-nav]')]

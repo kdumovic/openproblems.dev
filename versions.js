@@ -10,7 +10,8 @@
   var VERSIONS = [
     { label: 'v1 · Dec 9, 2026', path: '/v1/' },
     { label: 'v2 · Dec 9, 2026', path: '/v2/' },
-    { label: 'v3 · Dec 9, 2026', path: '/' }
+    { label: 'v3 · Dec 9, 2026', path: '/v3/' },
+    { label: 'v4 · Dec 9, 2026', path: '/' }
   ];
 
   var here = location.pathname;
