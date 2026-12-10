@@ -35,7 +35,7 @@ img, svg { display: block; }
 .brand span { color: var(--muted); }
 .nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .nav a { color: var(--text-3); }
-.nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
+.nav a:hover, .nav a[aria-current] { color: var(--text); }
 .nav a.cta { color: var(--accent); }
 
 /* type */

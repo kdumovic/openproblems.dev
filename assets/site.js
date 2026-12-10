@@ -215,5 +215,34 @@
     if (targets.lb) renderLeaderboard(targets.lb, d);
     if (targets.lbMini) { targets.lbMini.insertAdjacentHTML('beforebegin', exampleBanner(d.grants)); renderLeaderboard(targets.lbMini, d, { compact: true, limit: 5 }); }
     if (targets.problem) renderProblemPage(targets.problem, d);
+    // Content above the target just rendered and pushed it down: jump to it again.
+    if (location.hash && !targets.problem) {
+      const t = document.getElementById(location.hash.slice(1));
+      const go = () => t && t.scrollIntoView({ behavior: 'instant' });
+      go();
+      if (document.fonts) document.fonts.ready.then(go);
+    }
   });
+})();
+
+/* Home page: highlight the menu item for the section in view. */
+(function () {
+  const SECTION = { mission: 'mission', projects: 'problems', leaderboard: 'leaderboard', funding: 'funding', criteria: 'criteria' };
+  const isHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+  if (!isHome) return;
+  const pairs = [...document.querySelectorAll('.nav a[data-nav]')]
+    .map((a) => [a, document.getElementById(SECTION[a.dataset.nav])])
+    .filter((p) => p[1])
+    .sort((p, q) => (p[1].compareDocumentPosition(q[1]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  const apply = document.getElementById('apply');
+  function update() {
+    const y = 120;
+    let active = null;
+    for (const [a, s] of pairs) if (s.getBoundingClientRect().top <= y) active = a;
+    if (apply && apply.getBoundingClientRect().top <= y) active = null;
+    for (const [a] of pairs) a === active ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('load', update);
+  update();
 })();
