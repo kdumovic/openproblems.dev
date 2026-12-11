@@ -22,6 +22,6 @@ The pages load JSON, so open them through a server, not by double-clicking:
     python3 -m http.server 8000   # then visit http://localhost:8000
 
 ## Versions (temporary)
-A small "version" dropdown at the top right of every page switches between site versions. `/` is the live version; older ones are archived in folders (`v1/`, `v2/`, `v3/`). The list lives in `versions.js`.
-To add v5: move the current root site files (pages except `404.html`, `assets/`, `data/`, `favicon.svg`) into `v4/`, put the new site at the root, add a `<script src="/versions.js" defer></script>` line to each new page, and add an entry to `VERSIONS` in `versions.js`.
+A small "version" dropdown at the top right of every page switches between site versions. `/` is the live version; older ones are archived in folders (`v1/` to `v4/`). The list lives in `versions.js`.
+To add v6: copy the current root site files (pages except `404.html`, `assets/`, `data/`, `favicon.svg`) into `v5/`, put the new site at the root, add a `<script src="/versions.js" defer></script>` line to each new page, and add an entry to `VERSIONS` in `versions.js`.
 To remove the switcher: delete `versions.js` and those script lines.

@@ -71,7 +71,7 @@
   function renderShare(el, d, grants) {
     const total = grants.reduce((a, g) => a + g.received_usd, 0) || 1;
     const parts = d.categories.map((p) => ({ p, v: grants.filter((g) => d.byId[g.problem].category === p.id).reduce((a, g) => a + g.received_usd, 0) })).filter((x) => x.v > 0);
-    el.innerHTML = `<div class="mono" style="font-size:13px;color:#C9D8CE">Share of funding by area</div>
+    el.innerHTML = `<div class="mono" style="font-size:13px;color:var(--soft)">Share of funding by area</div>
       <div class="sharebar" role="img" aria-label="Share of funding by area: ${parts.map((x) => esc(x.p.title) + ' ' + Math.round(100 * x.v / total) + '%').join(', ')}">
         ${parts.map((x) => `<div class="seg" data-tip="${esc(`<b>${x.p.title}</b><br>${usdFull(x.v)} · ${Math.round(100 * x.v / total)}%`)}" style="flex:${x.v};background:${esc(x.p.color)}"></div>`).join('')}
       </div>
@@ -178,7 +178,7 @@
         <div class="stat"><div class="k">Inference granted</div><div class="v">${usdFull(s.total)}</div></div>
         <div class="stat"><div class="k">Milestones hit</div><div class="v">${md}<span class="muted" style="font-size:20px"> / ${ms}</span></div></div>
       </div>
-      <div class="callout" style="margin-top:40px"><div class="k">// the test</div><div class="v" style="color:#EAF2EC;font-size:22px">${esc(p.test)}</div></div>
+      <div class="callout" style="margin-top:40px"><div class="k">// the test</div><div class="v" style="color:var(--text);font-size:22px">${esc(p.test)}</div></div>
       <section class="section split" style="padding-top:56px">
         <div class="side"><div class="label">[~] Why it's compute-bound</div></div>
         <div class="main"><p class="lede" style="font-size:20px">${esc(p.why_compute)}</p></div>
@@ -260,4 +260,30 @@
   addEventListener('scroll', update, { passive: true });
   addEventListener('load', update);
   update();
+})();
+
+/* v5: light/dark toggle. Dark is the default; the choice is remembered. */
+(function () {
+  const rootEl = document.documentElement;
+  const bar = document.querySelector('.topbar .nav') || document.querySelector('.topbar .wrap');
+  if (!bar) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'theme-toggle';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function paint() {
+    const light = rootEl.dataset.theme === 'light';
+    btn.textContent = '◐';
+    btn.title = light ? 'Dark mode' : 'Light mode';
+    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    if (meta) meta.setAttribute('content', light ? '#F4F8F5' : '#06120D');
+  }
+  btn.addEventListener('click', () => {
+    const next = rootEl.dataset.theme === 'light' ? 'dark' : 'light';
+    if (next === 'light') rootEl.dataset.theme = 'light'; else delete rootEl.dataset.theme;
+    try { localStorage.setItem('op-theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+  bar.appendChild(btn);
 })();
