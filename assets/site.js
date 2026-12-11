@@ -52,7 +52,6 @@
         <div class="top"><span style="display:inline-flex;gap:10px;align-items:center"><span class="dot" style="background:${esc(p.color)}"></span>/${String(i + 1).padStart(2, '0')}</span><span class="tag">${esc(p.cat.title)}</span></div>
         <h3>${esc(p.title)}</h3>
         <p class="body" style="font-size:15px">${esc(p.short)}</p>
-        <div class="test-line"><span class="k">// the test</span> ${esc(p.test)}</div>
         <div class="foot"><span>${s.count} grant${s.count === 1 ? '' : 's'}</span><span>${usd(s.total)} allocated</span><span class="go">Profile →</span></div>
       </a>`;
     }).join('');
