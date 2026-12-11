@@ -1,8 +1,9 @@
 {
   "categories": [
-    {"id": "security", "title": "AI & software security", "color": "#e76624"},
-    {"id": "science", "title": "Science & medicine", "color": "#338ced"},
-    {"id": "integrity", "title": "Information integrity", "color": "#eb6263"},
+    {"id": "security", "title": "Cybersecurity", "color": "#ee5f6a"},
+    {"id": "science", "title": "Science & Medicine", "color": "#338ced"},
+    {"id": "physics", "title": "Physics", "color": "#00a888"},
+    {"id": "integrity", "title": "Information integrity", "color": "#e76624"},
     {"id": "law", "title": "Public records & law", "color": "#9887ef"},
     {"id": "math", "title": "Mathematics", "color": "#d28e05"},
     {"id": "cities", "title": "Cities & infrastructure", "color": "#e24d8b"}
@@ -183,7 +184,7 @@
     },
     {
       "id": "sky-surveys",
-      "category": "science",
+      "category": "physics",
       "title": "Discoveries waiting in public sky surveys",
       "short": "Search public telescope data for the objects, and the errors, others missed.",
       "summary": "Space telescopes and sky surveys publish far more data than astronomers can examine. Candidate planets, unusual stars and mistakes in published results sit in public archives, waiting for someone with the time to look. We fund AI-driven searches of public astronomical data and audits of published results, with every candidate released for follow-up.",
