@@ -5,7 +5,7 @@
     {
       "id": "ex-sci-python-fuzz", "example": true,
       "project": "Fuzzing the scientific Python stack", "team": "Example team A",
-      "problem": "open-source-security", "received_usd": 120000, "stage": "expanded", "started": "2027-01",
+      "problem": "open-source-security", "received_usd": 60000, "stage": "expanded", "started": "2027-01",
       "summary": "Continuous fuzzing and triage across widely used numerical and data libraries, with fixes sent upstream.",
       "milestones": [
         {"t": "Fuzz harnesses for 10 core packages", "done": true},
@@ -28,29 +28,6 @@
       ]
     },
     {
-      "id": "ex-model-swap-probes", "example": true,
-      "project": "Probes for silent model swaps", "team": "Example researcher C",
-      "problem": "ai-service-integrity", "received_usd": 20000, "stage": "initial", "started": "2027-01",
-      "summary": "A public probe suite that detects when an AI service quietly changes or downgrades the model behind it.",
-      "milestones": [
-        {"t": "Probe suite detects a known model change", "done": true},
-        {"t": "Monitoring 10 public endpoints", "done": true},
-        {"t": "First public report with re-runnable evidence", "done": false}
-      ]
-    },
-    {
-      "id": "ex-pqc-inventory", "example": true,
-      "project": "Post-quantum inventory for package registries", "team": "Example team D",
-      "problem": "post-quantum", "received_usd": 25000, "stage": "initial", "started": "2027-01",
-      "summary": "Mapping where pre-quantum cryptography is used across the most-depended-on packages in two registries.",
-      "milestones": [
-        {"t": "Scanner for classical crypto usage", "done": true},
-        {"t": "Inventory of top 1,000 packages", "done": true},
-        {"t": "Public migration-status dashboard", "done": false},
-        {"t": "First 10 migration PRs merged", "done": false}
-      ]
-    },
-    {
       "id": "ex-verified-parser", "example": true,
       "project": "Verified parser for a common file format", "team": "Example team E",
       "problem": "formal-verification", "received_usd": 30000, "stage": "initial", "started": "2027-01",
@@ -65,7 +42,7 @@
     {
       "id": "ex-replication", "example": true,
       "project": "Recomputing 1,000 published analyses", "team": "Example lab F",
-      "problem": "replication", "received_usd": 35000, "stage": "initial", "started": "2027-01",
+      "problem": "replication", "received_usd": 50000, "stage": "initial", "started": "2027-01",
       "summary": "Reconstructing and re-running the statistics of published biomedical papers, with results public.",
       "milestones": [
         {"t": "Pipeline reproduces 20 known-good papers", "done": true},
@@ -104,6 +81,29 @@
         {"t": "Search framework and baselines", "done": false},
         {"t": "First conjecture tested to new bounds", "done": false},
         {"t": "Results formally checked and published", "done": false}
+      ]
+    },
+    {
+      "id": "ex-skew-tracker", "example": true,
+      "project": "Open skew tracker for widely used models", "team": "Example team J",
+      "problem": "model-skew", "received_usd": 20000, "stage": "initial", "started": "2027-01",
+      "summary": "A public, re-runnable measurement of political, commercial and national skew across widely used models, updated with each release.",
+      "milestones": [
+        {"t": "Evaluation method and prompts published", "done": true},
+        {"t": "First 8 models measured", "done": true},
+        {"t": "Outside group re-runs the method", "done": false}
+      ]
+    },
+    {
+      "id": "ex-transit-costs", "example": true,
+      "project": "Line-by-line transit cost database", "team": "Example researcher K",
+      "problem": "infrastructure-costs", "received_usd": 25000, "stage": "initial", "started": "2027-01",
+      "summary": "Structured cost data for recent transit projects, built from procurement and budget documents, with every figure linked to its source.",
+      "milestones": [
+        {"t": "Documents gathered for 12 projects", "done": true},
+        {"t": "Cost drivers extracted and linked to sources", "done": true},
+        {"t": "Phase-by-phase comparison across 5 cities", "done": false},
+        {"t": "Dataset and findings published", "done": false}
       ]
     }
   ]

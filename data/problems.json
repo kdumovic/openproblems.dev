@@ -1,6 +1,6 @@
 {
   "categories": [
-    {"id": "security", "title": "AI & software security", "color": "#e76624", "priority": true},
+    {"id": "security", "title": "AI & software security", "color": "#e76624"},
     {"id": "science", "title": "Science & medicine", "color": "#338ced"},
     {"id": "integrity", "title": "Information integrity", "color": "#eb6263"},
     {"id": "law", "title": "Public records & law", "color": "#9887ef"},
@@ -11,7 +11,6 @@
     {
       "id": "open-weight-security",
       "category": "security",
-      "priority": true,
       "title": "Securing open-weight models",
       "short": "Red-team open models and build safeguards that survive fine-tuning.",
       "summary": "Open-weight models are downloaded, modified and redeployed by anyone, and today's safeguards are often stripped away with a little fine-tuning. We fund work that red-teams open models, builds safeguards that hold up after fine-tuning, and measures whether defensive capability can be improved faster than offensive capability.",
@@ -30,8 +29,8 @@
     },
     {
       "id": "open-source-security",
-      "category": "security",
       "priority": true,
+      "category": "security",
       "title": "Hardening load-bearing open source",
       "short": "Fuzz critical dependencies, triage vulnerabilities and ship patches maintainers accept.",
       "summary": "A small number of open-source packages carry a huge share of the world's software, and many are maintained by unpaid volunteers. AI is now finding vulnerabilities in them faster than maintainers can fix them. We fund the work of closing that gap: fuzzing critical dependencies, triaging what's found, and shipping patches maintainers accept.",
@@ -51,7 +50,6 @@
     {
       "id": "ai-service-integrity",
       "category": "security",
-      "priority": true,
       "title": "Monitoring deployed AI services",
       "short": "Detect silent model swaps, downgrades and drift from the outside.",
       "summary": "People rely on AI services without being able to see what's running behind them. We fund outside monitoring that detects silent model swaps, quantization downgrades and behavioral drift in deployed services, using probes anyone can re-run.",
@@ -71,7 +69,6 @@
     {
       "id": "post-quantum",
       "category": "security",
-      "priority": true,
       "title": "Post-quantum migration",
       "short": "Move critical open-source cryptography to post-quantum standards.",
       "summary": "Data encrypted today can be harvested now and decrypted later. Governments and the largest technology companies are now urging organizations to move to NIST's post-quantum cryptography standards as soon as possible. The open-source libraries, protocols and tools most of the internet relies on need to make that move too, and most have no budget to do it.",
@@ -91,7 +88,6 @@
     {
       "id": "formal-verification",
       "category": "security",
-      "priority": true,
       "title": "Provably secure systems",
       "short": "Machine-checked proofs of security properties for real systems.",
       "summary": "Testing shows a system usually works. A proof shows it can't fail in specific ways. We fund formal verification aimed at the security properties of real systems, such as verified kernels, cryptographic code and protocol implementations, not just mathematical correctness in the abstract.",
@@ -110,6 +106,7 @@
     },
     {
       "id": "replication",
+      "priority": true,
       "category": "science",
       "title": "Re-running the biomedical literature",
       "short": "Reproduce the computational results of published papers at scale.",
@@ -205,6 +202,7 @@
     },
     {
       "id": "legal-contradictions",
+      "priority": true,
       "category": "law",
       "title": "Contradictions in the legal code",
       "short": "Read a jurisdiction's statutes end to end and surface internal conflicts.",
@@ -243,6 +241,7 @@
     },
     {
       "id": "model-skew",
+      "priority": true,
       "category": "integrity",
       "title": "Measuring model skew",
       "short": "Measure political, commercial and national skew instead of arguing about it.",
@@ -262,6 +261,7 @@
     },
     {
       "id": "conjectures",
+      "priority": true,
       "category": "math",
       "title": "Settling decades-old conjectures",
       "short": "Large-scale proof search on long-open problems, with every result machine-checked.",
@@ -281,6 +281,7 @@
     },
     {
       "id": "infrastructure-costs",
+      "priority": true,
       "category": "cities",
       "title": "Why public infrastructure costs so much",
       "short": "Explain why US transit and public works cost far more than in peer cities.",

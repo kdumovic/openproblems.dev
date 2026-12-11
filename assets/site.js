@@ -49,7 +49,7 @@
     el.innerHTML = d.problems.filter((p) => p.priority).map((p, i) => {
       const s = statsFor(p, d.grants);
       return `<a class="card" href="${problemUrl(p.id)}">
-        <div class="top"><span style="display:inline-flex;gap:10px;align-items:center"><span class="dot" style="background:${esc(p.color)}"></span>/${String(i + 1).padStart(2, '0')}</span><span class="tag hot">Batch 1 priority</span></div>
+        <div class="top"><span style="display:inline-flex;gap:10px;align-items:center"><span class="dot" style="background:${esc(p.color)}"></span>/${String(i + 1).padStart(2, '0')}</span><span class="tag">${esc(p.cat.title)}</span></div>
         <h3>${esc(p.title)}</h3>
         <p class="body" style="font-size:15px">${esc(p.short)}</p>
         <div class="test-line"><span class="k">// the test</span> ${esc(p.test)}</div>
@@ -169,7 +169,7 @@
     const md = gs.reduce((a, g) => a + doneCount(g), 0);
     el.innerHTML = `
       <section class="hero">
-        <div class="eyebrow"><a href="${root}index.html#problems" class="muted">← All problems</a><span style="display:inline-flex;gap:10px;align-items:center"><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.cat.title)}</span>${p.priority ? '<span class="tag hot">Batch 1 priority</span>' : ''}</div>
+        <div class="eyebrow"><a href="${root}index.html#problems" class="muted">← All problems</a><span style="display:inline-flex;gap:10px;align-items:center"><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.cat.title)}</span></div>
         <h1 class="h1" style="font-size:clamp(40px,6vw,80px)">${esc(p.title)}</h1>
         <p class="lede">${esc(p.summary)}</p>
       </section>
