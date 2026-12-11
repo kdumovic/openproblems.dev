@@ -265,3 +265,12 @@ table.lb { width: 100%; border-collapse: collapse; min-width: 820px; }
 .theme-toggle:hover { color: var(--text); border-color: var(--accent); }
 @media (max-width: 899px) { .topbar .wrap { position: relative; } .nav .theme-toggle { position: absolute; top: 9px; right: 32px; margin: 0; } }
 @media (max-width: 640px) { .nav .theme-toggle { right: 20px; } }
+
+/* v5: light-mode hero — soft mint panel, white word on a deeper mint block, mint accent words */
+:root[data-theme="light"] {
+  --hero-bg: #EAF5EE;
+  --hero-mint: #169F66;
+}
+:root[data-theme="light"] .hero { border-image: conic-gradient(var(--hero-bg) 0 0) fill 0 // 0 100vmax; }
+:root[data-theme="light"] .hero .hl { background: var(--hero-mint); color: #FFFFFF; }
+:root[data-theme="light"] .hero h1 .accent { color: var(--hero-mint); }
