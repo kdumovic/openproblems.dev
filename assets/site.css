@@ -80,10 +80,17 @@ h1, h2, h3 { margin: 0; }
 .btn .dim { opacity: .6; }
 
 /* identity strip */
-.strip { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--text-3); }
-.strip > div { flex: 1 1 260px; padding: 28px 24px; border-right: 1px solid var(--line); line-height: 1.6; }
-.strip > div:first-child { padding-left: 0; }
-.strip > div:last-child { border-right: 0; }
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--text-3); }
+.strip > div { padding: 28px 24px; border-right: 1px solid var(--line); line-height: 1.6; }
+.strip > div:nth-child(4n+1) { padding-left: 0; }
+.strip > div:nth-child(4n) { border-right: 0; }
+@media (min-width: 641px) and (max-width: 1099px) {
+  .strip { grid-template-columns: repeat(2, 1fr); }
+  .strip > div:nth-child(n) { padding-left: 24px; border-right: 1px solid var(--line); }
+  .strip > div:nth-child(odd) { padding-left: 0; }
+  .strip > div:nth-child(even) { border-right: 0; }
+  .strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
 .strip b { display: block; color: var(--text); font-weight: 400; margin-bottom: 6px; }
 .strip a.or { color: var(--text); white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; cursor: pointer; }
 .strip a.or:hover { color: var(--accent); text-decoration-color: currentColor; }
@@ -191,7 +198,9 @@ table.lb { width: 100%; border-collapse: collapse; min-width: 820px; }
   .wrap { padding: 0 20px; }
   .section { padding: 64px 0; }
   .hero { padding: 64px 0 56px; }
-  .strip > div { padding-left: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .strip { grid-template-columns: 1fr; }
+  .strip > div, .strip > div:nth-child(n) { padding-left: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .strip > div:last-child { border-bottom: 0; }
   .stage { border-right: 0; border-bottom: 1px solid var(--line); }
   .card { padding: 24px; }
   .stat { flex-basis: 140px; padding: 18px; }
