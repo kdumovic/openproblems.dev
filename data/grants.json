@@ -3,107 +3,104 @@
   "note": "EXAMPLE DATA. Every grant below is invented to show how the leaderboard works. Replace this file with real grants before announcing the site. Remove \"example\": true from a grant once it is real. stage is one of: initial, expanded, scaled.",
   "grants": [
     {
-      "id": "ex-sci-python-fuzz", "example": true,
-      "project": "Fuzzing the scientific Python stack", "team": "Example team A",
-      "problem": "open-source-security", "received_usd": 60000, "stage": "expanded", "started": "2027-01",
-      "summary": "Continuous fuzzing and triage across widely used numerical and data libraries, with fixes sent upstream.",
+      "id": "ex-mult-bounds", "example": true,
+      "project": "Tightening the bounds on integer multiplication", "team": "Example math collective A",
+      "problem": "conjectures", "received_usd": 90000, "stage": "expanded", "started": "2027-01",
+      "summary": "A community effort to improve the known bounds on the complexity of integer multiplication, with every improvement checked and published in an open repository.",
       "milestones": [
-        {"t": "Fuzz harnesses for 10 core packages", "done": true},
-        {"t": "First 25 findings triaged and reported", "done": true},
-        {"t": "20 patches merged upstream", "done": true},
-        {"t": "Harnesses adopted into upstream CI", "done": true},
-        {"t": "Expand to 25 packages", "done": false}
+        {"t": "Open repository and benchmark of known bounds", "done": true},
+        {"t": "First improved bound posted for community review", "done": true},
+        {"t": "Improvement formally verified in Lean", "done": true},
+        {"t": "Second round of bound improvements", "done": false}
       ]
     },
     {
-      "id": "ex-finetune-safeguards", "example": true,
-      "project": "Safeguards that survive fine-tuning", "team": "Example lab B",
-      "problem": "open-weight-security", "received_usd": 50000, "stage": "initial", "started": "2027-01",
-      "summary": "Testing whether safety training in open-weight models can be made robust to cheap fine-tuning attacks.",
+      "id": "ex-proof-traces", "example": true,
+      "project": "An open record of how proofs get built", "team": "Example team B",
+      "problem": "conjectures", "received_usd": 30000, "stage": "initial", "started": "2027-02",
+      "summary": "A Lean-checked dataset of how open-weight models draft, break and repair proofs, extended to more problems than current funding covers.",
       "milestones": [
-        {"t": "Reproduce known fine-tuning attacks on 3 models", "done": true},
-        {"t": "Candidate safeguard trained", "done": true},
-        {"t": "Safeguard re-attacked by an outside red team", "done": false},
-        {"t": "Results and evaluation suite published", "done": false}
+        {"t": "Pipeline logs every proof attempt and repair", "done": true},
+        {"t": "First 5,000 checked proof traces released", "done": false},
+        {"t": "Dataset used by an outside research group", "done": false}
       ]
     },
     {
-      "id": "ex-verified-parser", "example": true,
-      "project": "Verified parser for a common file format", "team": "Example team E",
+      "id": "ex-rare-archive", "example": true,
+      "project": "A federated archive for rare genetic diseases", "team": "Example clinical team C",
+      "problem": "rare-disease", "received_usd": 50000, "stage": "initial", "started": "2027-01",
+      "summary": "A shared archive that lets hospitals learn from rare genetic disease cases together through federated learning, without moving patient data.",
+      "milestones": [
+        {"t": "Data-sharing protocol agreed with two sites", "done": true},
+        {"t": "First federated model trained across sites", "done": true},
+        {"t": "Findings reviewed by clinicians", "done": false}
+      ]
+    },
+    {
+      "id": "ex-gene-tox", "example": true,
+      "project": "Predicting gene-therapy toxicity for rare diseases", "team": "Example lab D",
+      "problem": "rare-disease", "received_usd": 25000, "stage": "initial", "started": "2027-02",
+      "summary": "Models that flag likely toxicity in gene therapies for rare diseases before they reach patients.",
+      "milestones": [
+        {"t": "Benchmark of known toxicity outcomes assembled", "done": true},
+        {"t": "Predictions checked against held-out cases", "done": false},
+        {"t": "Results shared with therapy developers", "done": false}
+      ]
+    },
+    {
+      "id": "ex-exoplanets", "example": true,
+      "project": "Missed exoplanet candidates in public telescope data", "team": "Example researcher E",
+      "problem": "sky-surveys", "received_usd": 20000, "stage": "initial", "started": "2027-01",
+      "summary": "Agentic searches of public space-telescope light curves for planet candidates earlier pipelines missed.",
+      "milestones": [
+        {"t": "Search run across a full survey sector", "done": true},
+        {"t": "Candidate list published", "done": true},
+        {"t": "First candidate submitted for follow-up observation", "done": true},
+        {"t": "A candidate independently confirmed", "done": false}
+      ]
+    },
+    {
+      "id": "ex-paper-audit", "example": true,
+      "project": "Auditing published astrophysics results", "team": "Example researcher F",
+      "problem": "sky-surveys", "received_usd": 15000, "stage": "initial", "started": "2027-02",
+      "summary": "AI-assisted audits that re-derive the key results of published astrophysics papers and report errors to their authors.",
+      "milestones": [
+        {"t": "Audit method tested on 20 papers", "done": true},
+        {"t": "Findings sent to authors", "done": false},
+        {"t": "Audit results published", "done": false}
+      ]
+    },
+    {
+      "id": "ex-md-engine", "example": true,
+      "project": "An agent-written GPU molecular dynamics engine", "team": "Example team G",
+      "problem": "chemistry-automation", "received_usd": 35000, "stage": "initial", "started": "2027-01",
+      "summary": "AI agents writing and optimizing an open-source GPU molecular dynamics engine, benchmarked against established codes.",
+      "milestones": [
+        {"t": "Engine matches reference results on standard benchmarks", "done": true},
+        {"t": "Faster than the baseline on 3 benchmark systems", "done": true},
+        {"t": "Adopted by an outside research group", "done": false}
+      ]
+    },
+    {
+      "id": "ex-spectra", "example": true,
+      "project": "Auditable analysis of experimental chemistry data", "team": "Example lab H",
+      "problem": "chemistry-automation", "received_usd": 25000, "stage": "initial", "started": "2027-02",
+      "summary": "An agentic pipeline that interprets experimental spectra to identify unknown compounds, logging every step for review.",
+      "milestones": [
+        {"t": "Known compounds identified from test spectra", "done": true},
+        {"t": "Full audit trail for every identification", "done": false},
+        {"t": "Blind test against expert chemists", "done": false}
+      ]
+    },
+    {
+      "id": "ex-prove-critical", "example": true,
+      "project": "Proving critical software can't fail in known ways", "team": "Example team I",
       "problem": "formal-verification", "received_usd": 30000, "stage": "initial", "started": "2027-01",
-      "summary": "A drop-in parser with machine-checked memory-safety and correctness proofs.",
+      "summary": "Formal methods that prevent, contain and prove the absence of whole classes of bugs in critical open-source components.",
       "milestones": [
-        {"t": "Formal specification", "done": true},
-        {"t": "Verified core parser", "done": true},
-        {"t": "Performance parity with existing parser", "done": false},
-        {"t": "Adopted by one downstream project", "done": false}
-      ]
-    },
-    {
-      "id": "ex-replication", "example": true,
-      "project": "Recomputing 1,000 published analyses", "team": "Example lab F",
-      "problem": "replication", "received_usd": 50000, "stage": "initial", "started": "2027-01",
-      "summary": "Reconstructing and re-running the statistics of published biomedical papers, with results public.",
-      "milestones": [
-        {"t": "Pipeline reproduces 20 known-good papers", "done": true},
-        {"t": "1,000 papers attempted", "done": false},
-        {"t": "Public results database", "done": false}
-      ]
-    },
-    {
-      "id": "ex-repurposing", "example": true,
-      "project": "Drug-repurposing screen for rare diseases", "team": "Example team G",
-      "problem": "rare-disease", "received_usd": 40000, "stage": "initial", "started": "2027-01",
-      "summary": "Screening approved drugs against rare disease mechanisms and sending sourced dossiers to patient foundations.",
-      "milestones": [
-        {"t": "Mechanism map for 500 diseases", "done": true},
-        {"t": "Full drug-by-mechanism screen", "done": true},
-        {"t": "10 dossiers reviewed by clinicians", "done": false}
-      ]
-    },
-    {
-      "id": "ex-legal-conflicts", "example": true,
-      "project": "Conflicts in one state's statutes", "team": "Example researcher H",
-      "problem": "legal-contradictions", "received_usd": 15000, "stage": "initial", "started": "2027-01",
-      "summary": "An end-to-end read of one state's code for internal conflicts and dead references.",
-      "milestones": [
-        {"t": "Full statutory corpus parsed", "done": true},
-        {"t": "First 50 conflicts confirmed by lawyers", "done": false},
-        {"t": "Findings sent to legislative counsel", "done": false}
-      ]
-    },
-    {
-      "id": "ex-combinatorics", "example": true,
-      "project": "Counterexample search in extremal combinatorics", "team": "Example mathematician I",
-      "problem": "conjectures", "received_usd": 10000, "stage": "initial", "started": "2027-01",
-      "summary": "Model-guided search for counterexamples to a family of open conjectures.",
-      "milestones": [
-        {"t": "Search framework and baselines", "done": false},
-        {"t": "First conjecture tested to new bounds", "done": false},
-        {"t": "Results formally checked and published", "done": false}
-      ]
-    },
-    {
-      "id": "ex-skew-tracker", "example": true,
-      "project": "Open skew tracker for widely used models", "team": "Example team J",
-      "problem": "model-skew", "received_usd": 20000, "stage": "initial", "started": "2027-01",
-      "summary": "A public, re-runnable measurement of political, commercial and national skew across widely used models, updated with each release.",
-      "milestones": [
-        {"t": "Evaluation method and prompts published", "done": true},
-        {"t": "First 8 models measured", "done": true},
-        {"t": "Outside group re-runs the method", "done": false}
-      ]
-    },
-    {
-      "id": "ex-transit-costs", "example": true,
-      "project": "Line-by-line transit cost database", "team": "Example researcher K",
-      "problem": "infrastructure-costs", "received_usd": 25000, "stage": "initial", "started": "2027-01",
-      "summary": "Structured cost data for recent transit projects, built from procurement and budget documents, with every figure linked to its source.",
-      "milestones": [
-        {"t": "Documents gathered for 12 projects", "done": true},
-        {"t": "Cost drivers extracted and linked to sources", "done": true},
-        {"t": "Phase-by-phase comparison across 5 cities", "done": false},
-        {"t": "Dataset and findings published", "done": false}
+        {"t": "Target components and security properties specified", "done": true},
+        {"t": "First security property proven", "done": false},
+        {"t": "Proof accepted by the upstream project", "done": false}
       ]
     }
   ]

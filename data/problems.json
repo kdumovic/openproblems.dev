@@ -182,6 +182,44 @@
       ]
     },
     {
+      "id": "sky-surveys",
+      "category": "science",
+      "title": "Discoveries waiting in public sky surveys",
+      "short": "Search public telescope data for the objects, and the errors, others missed.",
+      "summary": "Space telescopes and sky surveys publish far more data than astronomers can examine. Candidate planets, unusual stars and mistakes in published results sit in public archives, waiting for someone with the time to look. We fund AI-driven searches of public astronomical data and audits of published results, with every candidate released for follow-up.",
+      "why_compute": "Each search runs models over millions of light curves and catalog entries, and auditing a paper means re-deriving its results step by step.",
+      "directions": [
+        "Agentic searches of public survey data for new candidates",
+        "Audits that re-derive the results of published papers",
+        "Low-cost inference tools for astronomy models"
+      ],
+      "test": "Independent observers confirm the candidate.",
+      "measures": [
+        "Candidates released for follow-up",
+        "Candidates confirmed by independent observation",
+        "Errors found and corrected in published work"
+      ]
+    },
+    {
+      "id": "chemistry-automation",
+      "category": "science",
+      "title": "Faster, auditable chemistry",
+      "short": "Agents that analyze lab data and write faster open scientific code.",
+      "summary": "Much of chemistry and materials science is slowed by manual analysis of instrument data, and by scientific software that hasn't kept pace with modern hardware. We fund agentic tools that interpret experimental data with a full audit trail, and open-source simulation code that agents help write and optimize.",
+      "why_compute": "Interpreting spectra, and writing and testing performance-critical code, both take many model calls for every result.",
+      "directions": [
+        "Auditable AI analysis of experimental measurements",
+        "Open-source simulation engines written and tuned with agents",
+        "Workflows that run on modest hardware"
+      ],
+      "test": "Results match reference data and expert analysis.",
+      "measures": [
+        "Compounds and structures correctly identified",
+        "Speedups over established codes",
+        "Tools adopted by other labs"
+      ]
+    },
+    {
       "id": "bill-sources",
       "category": "law",
       "title": "Matching bill text to its sources",
