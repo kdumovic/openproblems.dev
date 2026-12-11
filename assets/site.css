@@ -148,10 +148,15 @@ a.card:hover { border-color: var(--accent); background: var(--panel); color: var
 .ex { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--warn); border: 1px dashed var(--warn-line); padding: 1px 5px; margin-left: 8px; white-space: nowrap; }
 
 /* leaderboard */
-.sharebar { display: flex; gap: 2px; height: 28px; margin: 12px 0 16px; }
-.sharebar .seg { height: 100%; min-width: 3px; cursor: default; }
-.sharebar .seg:first-child { border-radius: 4px 0 0 4px; }
-.sharebar .seg:last-child { border-radius: 0 4px 4px 0; }
+.tm-head { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: baseline; }
+.treemap { position: relative; height: 380px; margin: 14px 0 16px; }
+.tm-tile { position: absolute; box-sizing: border-box; border-radius: 4px; padding: 10px 12px; color: #08110c; text-decoration: none; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; transition: filter .15s ease; }
+.tm-tile:hover { filter: brightness(1.1); }
+.tm-tile:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; z-index: 1; }
+.tm-t { font-size: 14px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tm-v { font-family: var(--mono); font-size: 12px; }
+.tm-pct { font-weight: 400; color: var(--text); margin-left: 4px; }
+@media (max-width: 640px) { .treemap { height: 440px; } .tm-tile { padding: 8px 9px; } .tm-t { font-size: 13px; } }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: var(--mono); font-size: 12px; color: var(--text-3); }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .controls { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; margin: 40px 0 16px; font-family: var(--mono); font-size: 13px; }

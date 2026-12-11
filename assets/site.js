@@ -66,19 +66,76 @@
     }).join('');
   }
 
-  /* ---------- share bar ---------- */
+  /* ---------- share of inference: treemap ---------- */
+  function squarify(items, x, y, w, h) {
+    const out = [];
+    const total = items.reduce((a, i) => a + i.v, 0);
+    if (!total || w <= 0 || h <= 0) return out;
+    const scale = (w * h) / total;
+    let rest = items.map((i) => ({ i, a: i.v * scale }));
+    while (rest.length) {
+      const short = Math.min(w, h);
+      const worst = (r) => {
+        const s = r.reduce((a, b) => a + b.a, 0);
+        const mx = Math.max(...r.map((b) => b.a)), mn = Math.min(...r.map((b) => b.a));
+        return Math.max((short * short * mx) / (s * s), (s * s) / (short * short * mn));
+      };
+      const row = [rest[0]]; let k = 1;
+      while (k < rest.length && worst(row.concat(rest[k])) <= worst(row)) { row.push(rest[k]); k++; }
+      const s = row.reduce((a, b) => a + b.a, 0);
+      if (w >= h) {
+        const cw = s / h; let yy = y;
+        row.forEach((b) => { const bh = b.a / cw; out.push({ item: b.i, x, y: yy, w: cw, h: bh }); yy += bh; });
+        x += cw; w -= cw;
+      } else {
+        const rh = s / w; let xx = x;
+        row.forEach((b) => { const bw = b.a / rh; out.push({ item: b.i, x: xx, y, w: bw, h: rh }); xx += bw; });
+        y += rh; h -= rh;
+      }
+      rest = rest.slice(k);
+    }
+    return out;
+  }
+
   function renderShare(el, d, grants) {
     const total = grants.reduce((a, g) => a + g.received_usd, 0) || 1;
-    const parts = d.categories.map((p) => ({ p, v: grants.filter((g) => d.byId[g.problem].category === p.id).reduce((a, g) => a + g.received_usd, 0) })).filter((x) => x.v > 0);
-    el.innerHTML = `<div class="mono" style="font-size:13px;color:var(--soft)">Share of funding by area</div>
-      <div class="sharebar" role="img" aria-label="Share of funding by area: ${parts.map((x) => esc(x.p.title) + ' ' + Math.round(100 * x.v / total) + '%').join(', ')}">
-        ${parts.map((x) => `<div class="seg" data-tip="${esc(`<b>${x.p.title}</b><br>${usdFull(x.v)} · ${Math.round(100 * x.v / total)}%`)}" style="flex:${x.v};background:${esc(x.p.color)}"></div>`).join('')}
-      </div>
-      <div class="legend">${parts.map((x) => `<span><i class="dot" style="background:${esc(x.p.color)}"></i>${esc(x.p.title)} · ${Math.round(100 * x.v / total)}%</span>`).join('')}</div>`;
-    el.querySelectorAll('.seg').forEach((s) => {
-      s.addEventListener('mousemove', (e) => tipShow(e, s.dataset.tip));
-      s.addEventListener('mouseleave', tipHide);
-    });
+    const share = (v) => Math.round((100 * v) / total);
+    const fields = d.categories.map((c) => {
+      const gs = grants.filter((g) => d.byId[g.problem].category === c.id).sort((a, b) => b.received_usd - a.received_usd);
+      return { c, gs, v: gs.reduce((a, g) => a + g.received_usd, 0) };
+    }).filter((f) => f.v > 0).sort((a, b) => b.v - a.v);
+
+    el.innerHTML = `<div class="tm-head"><div class="mono" style="font-size:13px;color:var(--soft)">Share of inference granted</div><div class="mono muted" style="font-size:12px">Each grant, sized by the inference it received</div></div>
+      <div class="treemap" role="img" aria-label="Share of inference granted by field: ${fields.map((f) => esc(f.c.title) + ' ' + share(f.v) + '%').join(', ')}"></div>
+      <div class="legend">${fields.map((f) => `<span><i class="dot" style="background:${esc(f.c.color)}"></i>${esc(f.c.title)} <b class="tm-pct">${share(f.v)}%</b></span>`).join('')}</div>`;
+
+    const box = el.querySelector('.treemap');
+    function layout() {
+      const W = box.clientWidth, H = box.clientHeight;
+      if (!W || !H) return;
+      const html = [];
+      squarify(fields, 0, 0, W, H).forEach((fr) => {
+        const f = fr.item;
+        squarify(f.gs.map((g) => ({ v: g.received_usd, g })), fr.x, fr.y, fr.w, fr.h).forEach((r) => {
+          const g = r.item.g, p = d.byId[g.problem];
+          const big = r.w >= 110 && r.h >= 64, mid = r.w >= 70 && r.h >= 34;
+          const tip = `<b>${esc(g.project)}</b><br>${esc(p.title)} · ${esc(f.c.title)}<br>${usdFull(g.received_usd)} · ${share(g.received_usd)}% of total`;
+          html.push(`<a class="tm-tile" href="${problemUrl(p.id)}#${esc(g.id)}" aria-label="${esc(g.project)}, ${usdFull(g.received_usd)}, ${share(g.received_usd)}% of inference granted" data-tip="${esc(tip)}"
+            style="left:${(r.x + 1).toFixed(1)}px;top:${(r.y + 1).toFixed(1)}px;width:${Math.max(0, r.w - 2).toFixed(1)}px;height:${Math.max(0, r.h - 2).toFixed(1)}px;background:${esc(f.c.color)}">
+            ${big ? `<span class="tm-t">${esc(g.project)}</span>` : ''}${mid ? `<span class="tm-v">${share(g.received_usd)}%</span>` : ''}</a>`);
+        });
+      });
+      box.innerHTML = html.join('');
+      box.querySelectorAll('.tm-tile').forEach((s) => {
+        s.addEventListener('mousemove', (e) => tipShow(e, s.dataset.tip));
+        s.addEventListener('mouseleave', tipHide);
+      });
+    }
+    layout();
+    if (window.ResizeObserver) {
+      let lastW = box.clientWidth;
+      new ResizeObserver(() => { if (box.clientWidth !== lastW) { lastW = box.clientWidth; layout(); } }).observe(box);
+    }
   }
 
   /* ---------- leaderboard table ---------- */
